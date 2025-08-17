@@ -1,0 +1,262 @@
+/* Quiz Main Component */
+.quiz {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: #f8f9fa;
+  min-height: 100vh;
+}
+
+.quiz__header {
+  text-align: center;
+  margin-bottom: 3rem;
+  padding: 2rem 0;
+}
+
+.quiz__title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.quiz__description {
+  font-size: 1.125rem;
+  color: #666666;
+  margin: 0;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+.quiz__main {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e5e5;
+}
+
+.quiz__progress {
+  margin-bottom: 2rem;
+}
+
+.quiz__question-container {
+  min-height: 400px;
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+
+.quiz__question {
+  width: 100%;
+  opacity: 1;
+  transform: translateX(0);
+  transition: all 0.3s ease-in-out;
+}
+
+.quiz__navigation {
+  border-top: 1px solid #e5e5e5;
+  padding-top: 2rem;
+}
+
+.quiz__error {
+  text-align: center;
+  padding: 3rem;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e5e5e5;
+}
+
+.quiz__error h2 {
+  color: #ef4444;
+  margin-bottom: 1rem;
+}
+
+.quiz__error p {
+  color: #666666;
+  margin: 0;
+}
+
+/* Question transitions */
+@media (prefers-reduced-motion: no-preference) {
+  .quiz__question {
+    animation: slideInRight 0.4s ease-out;
+  }
+}
+
+@keyframes slideInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Focus management */
+.quiz:focus-within .quiz__question {
+  position: relative;
+  z-index: 1;
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .quiz {
+    background: #ffffff;
+  }
+  
+  .quiz__main {
+    border: 2px solid #000000;
+    background: #ffffff;
+  }
+  
+  .quiz__title {
+    color: #000000;
+  }
+  
+  .quiz__description {
+    color: #000000;
+  }
+  
+  .quiz__navigation {
+    border-top: 2px solid #000000;
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 767px) {
+  .quiz {
+    padding: 1rem;
+    min-height: 100vh;
+  }
+  
+  .quiz__header {
+    margin-bottom: 2rem;
+    padding: 1rem 0;
+  }
+  
+  .quiz__title {
+    font-size: 2rem;
+  }
+  
+  .quiz__description {
+    font-size: 1rem;
+  }
+  
+  .quiz__main {
+    padding: 1.5rem;
+    border-radius: 12px;
+  }
+  
+  .quiz__question-container {
+    min-height: 300px;
+    margin-bottom: 1.5rem;
+  }
+  
+  .quiz__navigation {
+    padding-top: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .quiz {
+    padding: 0.5rem;
+  }
+  
+  .quiz__title {
+    font-size: 1.75rem;
+  }
+  
+  .quiz__main {
+    padding: 1rem;
+  }
+  
+  .quiz__question-container {
+    min-height: 250px;
+  }
+}
+
+/* Tablet landscape */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .quiz {
+    padding: 1.5rem;
+  }
+  
+  .quiz__main {
+    padding: 2rem;
+  }
+}
+
+/* Large screens */
+@media (min-width: 1200px) {
+  .quiz {
+    max-width: 1000px;
+  }
+  
+  .quiz__main {
+    padding: 3rem;
+  }
+  
+  .quiz__question-container {
+    min-height: 450px;
+  }
+}
+
+/* Print styles */
+@media print {
+  .quiz {
+    background: #ffffff;
+    box-shadow: none;
+    padding: 0;
+    min-height: auto;
+  }
+  
+  .quiz__main {
+    box-shadow: none;
+    border: 1px solid #000000;
+    padding: 1rem;
+  }
+  
+  .quiz__navigation {
+    display: none;
+  }
+  
+  .quiz__question-container {
+    min-height: auto;
+    page-break-inside: avoid;
+  }
+}
+
+/* Loading state */
+.quiz--loading .quiz__question {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Accessibility helpers */
+.quiz__announcer {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+/* Focus indicators */
+.quiz__main:focus-within {
+  outline: 2px solid #0066cc;
+  outline-offset: 4px;
+}
+
+/* Smooth scrolling for internal navigation */
+@media (prefers-reduced-motion: no-preference) {
+  .quiz {
+    scroll-behavior: smooth;
+  }
+}

@@ -1,0 +1,228 @@
+/* Question Component */
+.question {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+.question__header {
+  margin-bottom: 2rem;
+}
+
+.question__title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #1a1a1a;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.question__options {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.question__option {
+  position: relative;
+  border: 2px solid #e5e5e5;
+  border-radius: 8px;
+  transition: all 0.2s ease-in-out;
+  background: #ffffff;
+}
+
+.question__option:hover {
+  border-color: #b3d9ff;
+  background: #f8fbff;
+}
+
+.question__option:focus-within {
+  border-color: #0066cc;
+  box-shadow: 0 0 0 2px rgba(0, 102, 204, 0.2);
+}
+
+.question__option--selected {
+  border-color: #0066cc;
+  background: #f0f8ff;
+}
+
+.question__option--selected:hover {
+  border-color: #0052a3;
+  background: #e6f3ff;
+}
+
+.question__radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.question__label {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  cursor: pointer;
+  width: 100%;
+  gap: 1rem;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.question__option-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid #ccc;
+  border-radius: 50%;
+  background: #ffffff;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: #666;
+  flex-shrink: 0;
+  transition: all 0.2s ease-in-out;
+}
+
+.question__option--selected .question__option-indicator {
+  border-color: #0066cc;
+  background: #0066cc;
+  color: #ffffff;
+}
+
+.question__option-text {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #1a1a1a;
+  flex: 1;
+}
+
+/* Focus styles for keyboard navigation */
+.question__radio:focus-visible + .question__label {
+  outline: 2px solid #0066cc;
+  outline-offset: 2px;
+}
+
+/* Animations */
+@media (prefers-reduced-motion: no-preference) {
+  .question__option {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .question__option-indicator {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .question__option:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .question__option--selected {
+    animation: selectPulse 0.4s ease-out;
+  }
+}
+
+@keyframes selectPulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .question {
+    border: 2px solid #000000;
+    background: #ffffff;
+  }
+  
+  .question__title {
+    color: #000000;
+  }
+  
+  .question__option {
+    border: 2px solid #000000;
+    background: #ffffff;
+  }
+  
+  .question__option:hover,
+  .question__option:focus-within {
+    background: #000000;
+  }
+  
+  .question__option:hover .question__option-text,
+  .question__option:focus-within .question__option-text {
+    color: #ffffff;
+  }
+  
+  .question__option--selected {
+    background: #000000;
+  }
+  
+  .question__option--selected .question__option-text {
+    color: #ffffff;
+  }
+  
+  .question__option-indicator {
+    border: 2px solid #000000;
+    background: #ffffff;
+    color: #000000;
+  }
+  
+  .question__option--selected .question__option-indicator {
+    background: #ffffff;
+    color: #000000;
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 767px) {
+  .question {
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .question__title {
+    font-size: 1.25rem;
+  }
+  
+  .question__label {
+    padding: 0.75rem;
+  }
+  
+  .question__option-indicator {
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 0.75rem;
+  }
+  
+  .question__option-text {
+    font-size: 0.875rem;
+  }
+}
+
+/* Print styles */
+@media print {
+  .question {
+    box-shadow: none;
+    border: 1px solid #000000;
+    break-inside: avoid;
+  }
+  
+  .question__option:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
